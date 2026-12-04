@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-obsidian-950 text-slate-100 font-sans;
+    background-image:
+      radial-gradient(circle at 15% 0%, rgba(99, 102, 241, 0.08), transparent 42%),
+      radial-gradient(circle at 85% 10%, rgba(56, 189, 248, 0.06), transparent 36%);
+    background-attachment: fixed;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #090e1a;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1e293b;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #334155;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-obsidian-900/80 backdrop-blur-md border border-slate-800/80 shadow-panel rounded-xl;
+  }
+
+  .glass-surface {
+    @apply bg-obsidian-850/75 backdrop-blur-sm border border-slate-800/70 rounded-lg;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-intent-600 hover:bg-intent-500 text-white font-medium text-sm transition-colors disabled:opacity-50 disabled:cursor-not-allowed shadow-sm;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-obsidian-800 hover:bg-obsidian-700 text-slate-200 border border-slate-700/80 font-medium text-sm transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-rose-600/90 hover:bg-rose-500 text-white font-medium text-sm transition-colors disabled:opacity-50;
+  }
+
+  .input-field {
+    @apply w-full px-3.5 py-2.5 rounded-lg bg-obsidian-950/90 border border-slate-700/80 text-slate-100 placeholder-slate-500 text-sm focus:outline-none focus:border-intent-500 focus:ring-1 focus:ring-intent-500/40 transition;
+  }
+}

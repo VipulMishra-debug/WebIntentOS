@@ -1,0 +1,26 @@
+{
+  "name": "webintentos-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "WebIntentOS (IntentHub) — Advanced Intent-Based AI Web Navigation Platform",
+  "type": "module",
+  "scripts": {
+    "install:all": "npm --prefix backend install && npm --prefix frontend install",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "start:backend": "npm --prefix backend start",
+    "build:frontend": "npm --prefix frontend run build",
+    "seed": "node scripts/seedDatabase.js",
+    "health": "node scripts/healthCheck.js",
+    "test:backend": "npm --prefix backend test"
+  },
+  "keywords": [
+    "intent-navigation",
+    "ai-agent",
+    "mern",
+    "gemini",
+    "cybersecurity",
+    "rbac"
+  ],
+  "license": "MIT"
+}
