@@ -32,6 +32,8 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Local test databases / archives
+# Local test databases / archives / Vercel link state
 .mongodata/
 *.zip
+.vercel/
+*/.vercel/
