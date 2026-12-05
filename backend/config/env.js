@@ -17,7 +17,7 @@ if (isProd && (!process.env.JWT_SECRET || process.env.JWT_SECRET.includes('repla
 const parseOrigins = (raw) =>
   (raw || 'http://localhost:5173,http://127.0.0.1:5173')
     .split(',')
-    .map((origin) => origin.trim())
+    .map((origin) => origin.trim().replace(/\/+$/, ''))
     .filter(Boolean);
 
 const env = {
@@ -26,6 +26,7 @@ const env = {
   isProd,
   port: Number(process.env.PORT) || 5000,
   mongodbUri: process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/webintentos',
+  autoSeedIfEmpty: process.env.AUTO_SEED_IF_EMPTY === 'true',
   jwtSecret:
     process.env.JWT_SECRET ||
     'dev-only-webintentos-secret-change-before-deploying-to-production',

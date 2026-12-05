@@ -15,6 +15,18 @@ import securityRoutes from './routes/securityRoutes.js';
 import { errorHandler, notFoundHandler } from './middleware/errorMiddleware.js';
 import { stripMongoOperators } from './utils/sanitize.js';
 
+function isOriginAllowed(origin, allowlist) {
+  if (!origin) return true;
+  const normalized = origin.replace(/\/+$/, '');
+  return allowlist.some((pattern) => {
+    if (pattern.startsWith('https://*.')) {
+      const suffix = pattern.slice('https://*'.length);
+      return normalized.startsWith('https://') && normalized.endsWith(suffix);
+    }
+    return pattern === normalized;
+  });
+}
+
 export function createApp() {
   const app = express();
 
@@ -28,11 +40,11 @@ export function createApp() {
     })
   );
 
-  // Strict CORS allowlist
+  // Strict CORS allowlist (supports exact origins and explicit https://*.domain patterns)
   app.use(
     cors({
       origin(origin, callback) {
-        if (!origin || env.corsOrigins.includes(origin)) {
+        if (isOriginAllowed(origin, env.corsOrigins)) {
           return callback(null, true);
         }
         return callback(new Error(`Origin ${origin} is not permitted by CORS policy.`));

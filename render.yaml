@@ -9,8 +9,6 @@ services:
     envVars:
       - key: NODE_ENV
         value: production
-      - key: PORT
-        value: 5000
       - key: MONGODB_URI
         sync: false
       - key: JWT_SECRET
@@ -22,4 +20,6 @@ services:
       - key: CORS_ORIGINS
         sync: false
       - key: AI_ENABLE_FALLBACK
+        value: "true"
+      - key: AUTO_SEED_IF_EMPTY
         value: "true"

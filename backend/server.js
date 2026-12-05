@@ -1,6 +1,8 @@
 import env from './config/env.js';
 import { connectDatabase, disconnectDatabase } from './config/db.js';
 import { createApp } from './app.js';
+import User from './models/User.js';
+import { seedDatabase } from './services/seedService.js';
 
 async function startServer() {
   const app = createApp();
@@ -16,6 +18,14 @@ async function startServer() {
 
   try {
     await connectDatabase();
+    if (env.autoSeedIfEmpty && !env.isTest) {
+      const existingUsers = await User.countDocuments();
+      if (existingUsers === 0) {
+        console.log('[Startup] Empty database detected and AUTO_SEED_IF_EMPTY=true. Seeding demo records...');
+        const counts = await seedDatabase({ reset: false });
+        console.log('[Startup] Initial database seed completed:', counts);
+      }
+    }
   } catch (error) {
     console.warn(
       '[Startup] Continuing without initial MongoDB connection; health endpoint reports disconnected state until MongoDB is reachable.'
