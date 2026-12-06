@@ -7,8 +7,9 @@ const __dirname = path.dirname(__filename);
 
 dotenv.config({ path: path.resolve(__dirname, '../.env') });
 
-const isTest = process.env.NODE_ENV === 'test';
-const isProd = process.env.NODE_ENV === 'production';
+const normalizedEnv = String(process.env.NODE_ENV || 'development').trim().toLowerCase();
+const isTest = normalizedEnv === 'test';
+const isProd = normalizedEnv === 'production';
 
 if (isProd && (!process.env.JWT_SECRET || process.env.JWT_SECRET.includes('replace_with'))) {
   throw new Error('FATAL: JWT_SECRET must be explicitly configured in production.');
@@ -27,8 +28,8 @@ const env = {
   port: Number(process.env.PORT) || 5000,
   mongodbUri: process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/webintentos',
   autoSeedIfEmpty:
-    process.env.AUTO_SEED_IF_EMPTY === 'true' ||
-    (isProd && process.env.AUTO_SEED_IF_EMPTY !== 'false'),
+    String(process.env.AUTO_SEED_IF_EMPTY || '').trim().toLowerCase() === 'true' ||
+    (isProd && String(process.env.AUTO_SEED_IF_EMPTY || '').trim().toLowerCase() !== 'false'),
   jwtSecret:
     process.env.JWT_SECRET ||
     'dev-only-webintentos-secret-change-before-deploying-to-production',
