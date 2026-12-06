@@ -21,16 +21,20 @@ async function startServer() {
   try {
     await connectDatabase();
     if (env.autoSeedIfEmpty && !env.isTest) {
-      const [hasDemoAnalyst, hasDemoViewer, hasDemoAdmin, productCount, transactionCount] =
+      const [demoAnalyst, hasDemoViewer, hasDemoAdmin, productCount, transactionCount] =
         await Promise.all([
-          User.exists({ email: 'analyst@intenthub.ai' }),
+          User.findOne({ email: 'analyst@intenthub.ai' }).select('+passwordHash'),
           User.exists({ email: 'viewer@intenthub.ai' }),
           User.exists({ email: 'admin@intenthub.ai' }),
           Product.countDocuments(),
           Transaction.countDocuments(),
         ]);
+      const analystValid =
+        Boolean(demoAnalyst?.isActive) &&
+        demoAnalyst.role === 'ANALYST' &&
+        (await demoAnalyst.comparePassword('Analyst@123'));
       if (
-        !hasDemoAnalyst ||
+        !analystValid ||
         !hasDemoViewer ||
         !hasDemoAdmin ||
         productCount === 0 ||

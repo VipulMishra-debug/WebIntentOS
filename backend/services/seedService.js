@@ -482,7 +482,7 @@ export async function seedDatabase({ reset = true } = {}) {
 
   const createdUsers = {};
   for (const demo of DEMO_USERS) {
-    let existing = await User.findOne({ email: demo.email });
+    let existing = await User.findOne({ email: demo.email }).select('+passwordHash');
     if (!existing) {
       const passwordHash = await bcrypt.hash(demo.password, env.bcryptSaltRounds);
       existing = await User.create({
@@ -493,6 +493,16 @@ export async function seedDatabase({ reset = true } = {}) {
         department: demo.department,
         isActive: true,
       });
+    } else {
+      const passwordOk = await existing.comparePassword(demo.password);
+      if (!existing.isActive || existing.role !== demo.role || !passwordOk) {
+        existing.passwordHash = await bcrypt.hash(demo.password, env.bcryptSaltRounds);
+        existing.role = demo.role;
+        existing.isActive = true;
+        existing.name = demo.name;
+        existing.department = demo.department;
+        await existing.save();
+      }
     }
     createdUsers[demo.role] = existing;
   }
