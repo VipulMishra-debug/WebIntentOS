@@ -38,7 +38,7 @@ const env = {
     !process.env.GEMINI_API_KEY.includes('your_gemini_api_key_here')
       ? process.env.GEMINI_API_KEY.trim()
       : '',
-  geminiModel: process.env.GEMINI_MODEL || 'gemini-2.5-flash',
+  geminiModel: process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite',
   aiEnableFallback: process.env.AI_ENABLE_FALLBACK !== 'false',
   rateLimitWindowMs: Number(process.env.RATE_LIMIT_WINDOW_MS) || 15 * 60 * 1000,
   rateLimitMaxRequests: Number(process.env.RATE_LIMIT_MAX_REQUESTS) || 300,

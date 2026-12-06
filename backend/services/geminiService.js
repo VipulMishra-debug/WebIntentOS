@@ -50,8 +50,16 @@ const GEMINI_RESPONSE_SCHEMA = {
         periodLabel: { type: Type.STRING, nullable: true },
         month: { type: Type.INTEGER, nullable: true },
         year: { type: Type.INTEGER, nullable: true },
-        historyType: { type: Type.STRING, nullable: true },
-        metricFocus: { type: Type.STRING, nullable: true },
+        historyType: {
+          type: Type.STRING,
+          enum: ['comparisons', 'investigations', 'reports', 'activities', 'workflows'],
+          nullable: true,
+        },
+        metricFocus: {
+          type: Type.STRING,
+          enum: ['highest_revenue', 'revenue_summary', 'product_performance', 'general'],
+          nullable: true,
+        },
       },
     },
     constraints: {
