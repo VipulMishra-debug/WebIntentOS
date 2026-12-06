@@ -26,7 +26,9 @@ const env = {
   isProd,
   port: Number(process.env.PORT) || 5000,
   mongodbUri: process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/webintentos',
-  autoSeedIfEmpty: process.env.AUTO_SEED_IF_EMPTY === 'true',
+  autoSeedIfEmpty:
+    process.env.AUTO_SEED_IF_EMPTY === 'true' ||
+    (isProd && process.env.AUTO_SEED_IF_EMPTY !== 'false'),
   jwtSecret:
     process.env.JWT_SECRET ||
     'dev-only-webintentos-secret-change-before-deploying-to-production',

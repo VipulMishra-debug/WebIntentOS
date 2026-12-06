@@ -2,6 +2,8 @@ import env from './config/env.js';
 import { connectDatabase, disconnectDatabase } from './config/db.js';
 import { createApp } from './app.js';
 import User from './models/User.js';
+import Product from './models/Product.js';
+import Transaction from './models/Transaction.js';
 import { seedDatabase } from './services/seedService.js';
 
 async function startServer() {
@@ -19,9 +21,22 @@ async function startServer() {
   try {
     await connectDatabase();
     if (env.autoSeedIfEmpty && !env.isTest) {
-      const existingUsers = await User.countDocuments();
-      if (existingUsers === 0) {
-        console.log('[Startup] Empty database detected and AUTO_SEED_IF_EMPTY=true. Seeding demo records...');
+      const [hasDemoAnalyst, hasDemoViewer, hasDemoAdmin, productCount, transactionCount] =
+        await Promise.all([
+          User.exists({ email: 'analyst@intenthub.ai' }),
+          User.exists({ email: 'viewer@intenthub.ai' }),
+          User.exists({ email: 'admin@intenthub.ai' }),
+          Product.countDocuments(),
+          Transaction.countDocuments(),
+        ]);
+      if (
+        !hasDemoAnalyst ||
+        !hasDemoViewer ||
+        !hasDemoAdmin ||
+        productCount === 0 ||
+        transactionCount === 0
+      ) {
+        console.log('[Startup] Missing demo records detected. Running non-destructive seed...');
         const counts = await seedDatabase({ reset: false });
         console.log('[Startup] Initial database seed completed:', counts);
       }
